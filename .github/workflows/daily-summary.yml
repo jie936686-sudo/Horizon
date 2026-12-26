@@ -2,14 +2,15 @@ name: Daily Horizon Summary
 
 on:
   schedule:
-    # GitHub scheduled workflows use UTC. 20:00 UTC is 04:00 Asia/Shanghai;
-    # this intentionally runs early to offset the observed schedule delay.
-    - cron: '0 23 * * *'
+    # GitHub scheduled workflows use UTC. 22:17 UTC is 06:17 Asia/Shanghai (17:17 ET);
+    # using an off-peak minute avoids top-of-hour schedule delays.
+    - cron: '17 22 * * *'
   workflow_dispatch:      # Allow manual trigger
 
 jobs:
   daily-summary:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write  # Needed to commit changes
 
